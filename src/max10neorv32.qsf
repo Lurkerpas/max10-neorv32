@@ -26,6 +26,8 @@ set_location_assignment PIN_R15 -to rstn_i
 
 # USB-UART converter: FPGA transmit line
 set_location_assignment PIN_A13 -to uart0_txd_o
+# USB-UART converter: FPGA receive line
+set_location_assignment PIN_B13 -to uart0_rxd_i
 
 set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_package.vhd" -library neorv32
 set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_sys.vhd" -library neorv32

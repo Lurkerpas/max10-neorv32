@@ -12,7 +12,7 @@ architecture basic_tb_rtl of basic_tb is
 
   signal clk   : std_ulogic := '0';
   signal rstn  : std_ulogic := '0';
-  signal led   : std_ulogic_vector(4 downto 0);
+  signal led   : std_ulogic_vector(3 downto 0);
   signal uart0_txd : std_ulogic;
   signal uart0_rxd : std_ulogic;
 

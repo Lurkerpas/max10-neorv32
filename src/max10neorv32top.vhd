@@ -19,7 +19,7 @@ entity max10neorv32 is
     clk_i       : in  std_ulogic; -- global clock, rising edge
     rstn_i      : in  std_ulogic; -- global reset, low-active, async
     
-    led_o      : out std_ulogic_vector(4 downto 0); -- 4 status LEDs of the board
+    led_o      : out std_ulogic_vector(3 downto 0); -- 4 status LEDs of the board
     
     -- UART0 --
     uart0_txd_o : out std_ulogic; -- UART0 send data
@@ -69,6 +69,6 @@ begin
   );
 
   -- LED output --
-  led_o <= con_gpio_out(4 downto 0);
+  led_o <= con_gpio_out(3 downto 0);
 
 end architecture;
