@@ -1,4 +1,4 @@
-.PHONY: all build verify view clean
+.PHONY: all build verify view clean quartus_synth_check quartus_config quartus_synth quartus_program quartus_flash
 
 NEORV_SRC = neorv32/rtl/core
 NEORV_SRCS = $(shell sed 's|\$$NEORV32_HOME|neorv32|g' neorv32/rtl/file_list_core.f)
@@ -9,6 +9,22 @@ MAX10_SRCS = $(wildcard $(MAX10_SRC)/*.vhd)
 SRCS = ${NEORV_SRCS} ${MAX10_SRCS}
 
 GHDL_FLAGS = --std=08 --work=neorv32 --ieee=standard
+
+PROJECT = max10neorv32
+QUARTUS_QSF := $(MAX10_SRC)/$(PROJECT).qsf
+QMAP ?= $(QUARTUS_BIN)/quartus_map
+QFIT ?= $(QUARTUS_BIN)/quartus_fit
+QASM ?= $(QUARTUS_BIN)/quartus_asm
+QSTA ?= $(QUARTUS_BIN)/quartus_sta
+QPGM ?= $(QUARTUS_BIN)/quartus_pgm
+QFAMILY ?= "MAX 10"
+QDEVICE ?= 10M08DAF256I7G
+CABLE ?= USB-Blaster
+
+Q_OUT_DIR := output_files
+Q_SOF := $(Q_OUT_DIR)/$(PROJECT).sof
+Q_POF := $(Q_OUT_DIR)/$(PROJECT).pof
+Q_HOST_OUT_DIR := src/$(Q_OUT_DIR)
 
 all: verify
 
@@ -29,5 +45,35 @@ verify_basic: ${SRCS} test/basic_tb.vhd
 		--vcd=test/build/basic_tb/trace.vcd \
 		--stop-time=10ms
 
+quartus_update_qsf:
+	@set -e; \
+	for file in $(NEORV_SRCS); do \
+		relative_file="../$$file"; \
+		assignment="set_global_assignment -name VHDL_FILE \"$$relative_file\" -library neorv32"; \
+		grep -Fqx "$$assignment" "$(QUARTUS_QSF)" || printf '%s\n' "$$assignment" >> "$(QUARTUS_QSF)"; \
+	done
+
+quartus_synth_check: quartus_update_qsf
+	cd src && $(QMAP) --read_settings_files=on \
+	--write_settings_files=off \
+	--analysis_and_elaboration \
+	$(PROJECT)
+
+quartus_synth: quartus_update_qsf
+	cd src && $(QMAP) $(PROJECT)
+	cd src && $(QFIT) $(PROJECT)
+	cd src && $(QASM) $(PROJECT)
+	cd src && $(QSTA) $(PROJECT)
+
+quartus_program: quartus_synth
+	cd src && $(QPGM) -c "$(CABLE)" -m jtag -o "p;$(Q_SOF)@1"
+
+# Writes the on-chip flash so the design loads at every power-up. MAX 10 flash is
+# written in real-time ISP mode, which requires user mode, so the SOF goes first.
+quartus_flash: quartus_synth
+	@test -f "$(Q_HOST_OUT_DIR)/$(PROJECT).pof" || { echo "$(Q_POF) was not generated"; exit 1; }
+	cd src && $(QPGM) -c "$(CABLE)" -m jtag -o "p;$(Q_SOF)@1"
+	cd src && $(QPGM) --bgp -c "$(CABLE)" -m jtag -o "pv;$(Q_POF)@1"
+
 clean:
-	rm -rf build test/build/basic_tb
+	rm -rf build test/build/basic_tb db src/db src/incremental_db src/output_files

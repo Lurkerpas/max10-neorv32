@@ -12,8 +12,8 @@ use neorv32.neorv32_package.all;
 entity max10neorv32 is
   generic (
     CLOCK_FREQUENCY : natural := 10000000; -- 10 MHz
-    IMEM_SIZE       : natural := 64*1024;  -- 64 kB of instruction memory
-    DMEM_SIZE       : natural := 64*1024   -- 64 kB of data memory
+    IMEM_SIZE       : natural := 16*1024;  -- 16 kB of instruction memory
+    DMEM_SIZE       : natural := 16*1024   -- 16 kB of data memory
   );
   port (
     clk_i       : in  std_ulogic; -- global clock, rising edge

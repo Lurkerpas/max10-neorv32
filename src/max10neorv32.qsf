@@ -1,0 +1,83 @@
+# maXimator (Kamami) board + multi-function shield, MAX 10 10M08DAF256C8G
+set_global_assignment -name FAMILY "MAX 10"
+set_global_assignment -name DEVICE 10M08DAF256C8GES
+set_global_assignment -name TOP_LEVEL_ENTITY max10neorv32
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+
+set_global_assignment -name VHDL_INPUT_VERSION VHDL_2008
+set_global_assignment -name VHDL_SHOW_LMF_MAPPING_MESSAGES OFF
+set_global_assignment -name VHDL_FILE max10neorv32top.vhd
+set_global_assignment -name SDC_FILE max10neorv32.sdc
+
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 4
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 1
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_WEAK_PULLUP "AS INPUT TRI-STATED WITH WEAK PULL-UP"
+
+# Same I/O standard as the vendor's example projects
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+
+# 10 MHz oscillator
+set_location_assignment PIN_L3 -to clk_i
+
+# Reset button on the Maximator shield
+set_location_assignment PIN_R15 -to rstn_i
+
+# USB-UART converter: FPGA transmit line
+set_location_assignment PIN_A13 -to uart0_txd_o
+
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_package.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_sys.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_prim.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_cpu_decompressor.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_cpu_frontend.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_cpu_control.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_cpu_hwtrig.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_cpu_counters.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_cpu_alu_shifter.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_cpu_alu_muldiv.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_cpu_alu_bitmanip.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_cpu_alu_fpu.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_cpu_alu_cond.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_cpu_alu_crypto.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_cpu_alu.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_cpu_lsu.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_cpu_pmp.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_cpu_trace.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_cpu.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_cache.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_bus.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_core_complex.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_dma.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_smc.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_xbus.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_sdi.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_gpio.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_wdt.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_clint.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_uart.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_spi.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_twi.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_twd.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_pwm.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_trng.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_neoled.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_gptmr.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_onewire.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_slink.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_tracebuf.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_sysinfo.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_debug_dtm.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_debug_auth.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_debug_dm.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_top.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_cpu_alu_cfu.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_cpu_regfile.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_cache_ram.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_imem_image.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_imem.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_dmem.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_bootrom_image.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_bootrom.vhd" -library neorv32
+set_global_assignment -name VHDL_FILE "../neorv32/rtl/core/neorv32_cfs.vhd" -library neorv32

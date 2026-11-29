@@ -43,6 +43,9 @@
 [Bb]uild-*/
 cmake-build-*/
 test/build/*
+src/output_files/
+src/db
+src/incremental_db
 
 # CMake generated files
 CMakeFiles/
