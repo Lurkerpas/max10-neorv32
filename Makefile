@@ -1,7 +1,7 @@
 .PHONY: all build verify view clean quartus_synth_check quartus_config quartus_synth quartus_program quartus_flash
 
 NEORV_SRC = neorv32/rtl/core
-NEORV_SRCS = $(shell sed 's|\$$NEORV32_HOME|neorv32|g' neorv32/rtl/file_list_core.f)
+NEORV_SRCS = $(shell sed 's|\$$NEORV32_HOME|neorv32|g' src/file_list_core.f)
 
 MAX10_SRC = src
 MAX10_SRCS = $(wildcard $(MAX10_SRC)/*.vhd)
@@ -45,7 +45,7 @@ verify_basic: ${SRCS} test/basic_tb.vhd
 		--vcd=test/build/basic_tb/trace.vcd \
 		--stop-time=10ms
 
-quartus_update_qsf:
+quartus_update_qsf: ${SRCS}
 	@set -e; \
 	for file in $(NEORV_SRCS); do \
 		relative_file="../$$file"; \
@@ -75,5 +75,12 @@ quartus_flash: quartus_synth
 	cd src && $(QPGM) -c "$(CABLE)" -m jtag -o "p;$(Q_SOF)@1"
 	cd src && $(QPGM) --bgp -c "$(CABLE)" -m jtag -o "pv;$(Q_POF)@1"
 
+# This file is included via src/file_list_core.f, which is sourced from the neorv32 build system
+# and modified to include this image instead of the original.
+# The image must be generated from the custom SW included in the sources.
+src/sw/build/neorv32_imem_image.vhd:
+	make -C src/sw image
+
 clean:
 	rm -rf build test/build/basic_tb db src/db src/incremental_db src/output_files
+	make -C src/sw clean_all
