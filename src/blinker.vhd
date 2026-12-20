@@ -15,14 +15,13 @@
 -- - Bit 4-10: Reserved
 -- - Bit 11-15: Pattern size (number of bits of the blink pattern register that are used)
 --              It affects when the pattern wraps around in shift modes.
--- - Bit 16-31: Blink period (in miliseconds)
+-- - Bit 16-31: Blink period in units of 2048 clocks
 -- Blink pattern register bits:
 -- - Bit 0-31: Blink pattern
 -- Blink output register bits:
 -- - Bit 0-31: Current blink output (reflecting size, shifts, inversions, and blinking state)
 --             In practice, it mirrors the LED output assuming that all LEDs would be connected
 -- In addition to the Wishbone interface, the module provides:
--- - generic CLK_FREQ indicating clock frequency, used for converting the blink period in miliseconds to actual clock cycles
 -- - generic LED_COUNT indicating the number of LEDs controlled by the module (affects the size of led_out, does not affect blink output register)
 -- - signal led_out indicating the current LED output state. 
 
@@ -32,7 +31,6 @@ use ieee.numeric_std.all;
 
 entity blinker is
   generic (
-    CLK_FREQ  : natural := 10000000;
     LED_COUNT : natural := 4
   );
   port (
@@ -78,9 +76,9 @@ architecture blinker_rtl of blinker is
   constant PATTERN_SIZE_HIGH_BIT : natural := 15;
   constant BLINK_PERIOD_LOW_BIT  : natural := 16;
   constant BLINK_PERIOD_HIGH_BIT : natural := 31;
+  constant BLINK_PERIOD_SCALE    : natural := 2048;
   constant DEFAULT_PATTERN_SIZE  : natural := 32;
   constant WORD_HIGH             : natural := 31;
-  constant MILLISECONDS_PER_SECOND : natural := 1000;
 
   constant BLINK_PATTERN_ON_OFF : std_ulogic_vector(1 downto 0) := "00";
   constant BLINK_SHIFT_LEFT     : std_ulogic_vector(1 downto 0) := "01";
@@ -143,12 +141,13 @@ architecture blinker_rtl of blinker is
     end if;
   end function;
 
-  function period_cycles(period_ms : natural) return natural is
+  function get_period_cycles(control : std_ulogic_vector(31 downto 0)) return natural is
+    variable period_units : natural;
   begin
-    if period_ms = 0 then
-      return 0;
-    end if;
-    return (period_ms * CLK_FREQ) / MILLISECONDS_PER_SECOND;
+    period_units := to_integer(unsigned(
+      control(BLINK_PERIOD_HIGH_BIT downto BLINK_PERIOD_LOW_BIT)
+    ));
+    return period_units * BLINK_PERIOD_SCALE;
   end function;
 
   function shift_left(
@@ -279,9 +278,7 @@ begin
 
       -- Period and blink state
       if control_reg(BLINK_ENABLE_BIT) = '1' then
-        target_cycles := period_cycles(to_integer(unsigned(
-          control_reg(BLINK_PERIOD_HIGH_BIT downto BLINK_PERIOD_LOW_BIT)
-        )));
+        target_cycles := get_period_cycles(control_reg);
 
         if target_cycles > 0 then
           if period_cnt + 1 >= target_cycles then

@@ -100,7 +100,6 @@ begin
 
   blinker_inst: entity work.blinker
   generic map (
-    CLK_FREQ  => CLOCK_FREQUENCY,
     LED_COUNT => 4
   )
   port map (
