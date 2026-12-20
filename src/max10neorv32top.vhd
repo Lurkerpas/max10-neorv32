@@ -94,7 +94,6 @@ begin
 
   blinker_selected <= '1' when
     (xbus_cyc = '1') and
-    (xbus_stb = '1') and
     (xbus_adr(31 downto 8) = BLINKER_BASE(31 downto 8))
     else '0';
 
@@ -106,7 +105,7 @@ begin
     clk_i    => clk_i,
     rstn_i   => rstn_i,
     wb_cyc_i => blinker_selected,
-    wb_stb_i => blinker_selected,
+    wb_stb_i => xbus_stb,
     wb_we_i  => xbus_we,
     wb_sel_i => xbus_sel,
     wb_adr_i => x"0000" & xbus_adr(15 downto 0),

@@ -224,20 +224,20 @@ architecture blinker_rtl of blinker is
 begin
 
   -- Wishbone bus
-  wb_dat_o <= control_reg  when (wb_cyc_i and wb_stb_i) = '1'
+  wb_dat_o <= control_reg  when wb_cyc_i = '1'
                              and wb_we_i = '0'
                              and register_index(wb_adr_i) = CONTROL_REGISTER
                              else
-              pattern_reg  when (wb_cyc_i and wb_stb_i) = '1'
+              pattern_reg  when wb_cyc_i = '1'
                              and wb_we_i = '0'
                              and register_index(wb_adr_i) = PATTERN_REGISTER
                              else
-              blink_output when (wb_cyc_i and wb_stb_i) = '1'
+              blink_output when wb_cyc_i = '1'
                              and wb_we_i = '0'
                              and register_index(wb_adr_i) = OUTPUT_REGISTER
                              else (others => '0');
 
-  wb_ack_o <= wb_cyc_i and wb_stb_i;
+  wb_ack_o <= wb_cyc_i;
 
   led_output_process: process(all)
   begin
