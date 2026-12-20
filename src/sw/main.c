@@ -18,6 +18,7 @@ static void print_current_pattern(blinker_t *instance) {
     neorv32_uart0_putc(((pattern >> bit_index) & 1u) ? '1' : '0');
   }
   neorv32_uart0_putc('\n');
+  neorv32_uart0_putc('\r'); /* carriage return required by Linux screen */
 }
 
 int main(void) {
@@ -27,7 +28,7 @@ int main(void) {
   neorv32_uart_setup(NEORV32_UART0, BAUD_RATE,
                      UART_RX_IRQ_NONE, UART_TX_IRQ_NONE);
 
-  neorv32_uart0_printf("Starting blinker...\n");
+  neorv32_uart0_printf("Starting blinker...\n\r");
 
   blinker_init(&blinker, BLINKER_BASE_ADDRESS,
                neorv32_sysinfo_get_clk());
