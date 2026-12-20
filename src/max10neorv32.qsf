@@ -7,6 +7,7 @@ set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
 set_global_assignment -name VHDL_INPUT_VERSION VHDL_2008
 set_global_assignment -name VHDL_SHOW_LMF_MAPPING_MESSAGES OFF
 set_global_assignment -name VHDL_FILE max10neorv32top.vhd
+set_global_assignment -name VHDL_FILE blinker.vhd
 set_global_assignment -name SDC_FILE max10neorv32.sdc
 
 set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
@@ -23,6 +24,12 @@ set_location_assignment PIN_L3 -to clk_i
 
 # Reset button on the Maximator shield
 set_location_assignment PIN_R15 -to rstn_i
+
+# User LEDs, active high
+set_location_assignment PIN_M16 -to led_o[0]
+set_location_assignment PIN_N16 -to led_o[1]
+set_location_assignment PIN_P16 -to led_o[2]
+set_location_assignment PIN_R16 -to led_o[3]
 
 # USB-UART converter: FPGA transmit line
 set_location_assignment PIN_A13 -to uart0_txd_o
