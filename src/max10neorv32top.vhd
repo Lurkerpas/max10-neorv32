@@ -57,7 +57,7 @@ begin
     BOOT_MODE_SELECT => 2,                 -- boot from pre-initialized IMEM-ROM
     -- RISC-V CPU Extensions --
     RISCV_ISA_C      => true,              -- implement compressed extension?
-    RISCV_ISA_M      => true,              -- implement mul/div extension?
+    RISCV_ISA_M      => false,             -- hardware mul/div disabled
     RISCV_ISA_Zicntr => true,              -- implement base counters?
     -- Internal Instruction memory --
     IMEM_EN          => true,              -- implement processor-internal instruction memory
